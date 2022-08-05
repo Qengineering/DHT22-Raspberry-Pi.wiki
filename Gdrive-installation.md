@@ -1,6 +1,11 @@
-## Gdrive installation
-Gdrive is a command-line tool for managing your Google Gdrive from the Raspberry Pi.<br/><br/>
+---
+
+### :no_entry: Not applicable for the GPIO version
+
+---
+
 :point_right: **If you use our image it's already installed.**<br/><br/>
+Gdrive is a command-line tool for managing your Google Gdrive from the Raspberry Pi.<br/><br/>
 However, if you want to install it on another RPi, here are the steps.<br/>
 Start with the installation of Googles GO.<br/>
 Find `go1.17.7.linux-armv6l.tar.gz` at the [download page](https://go.dev/dl/).<br/>
