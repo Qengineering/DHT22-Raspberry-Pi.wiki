@@ -1,6 +1,11 @@
 ## Nginx installation
+---
 
-:point_right:  **If you use our image it's already installed.**<br/>
+### :no_entry: Not applicable for the GPIO version
+
+---
+
+:point_right: **If you use our image it's already installed.**<br/><br/>
 However, if you want to install it on another RPi, here are the steps.<br/>
 Note the use of the `dev/shm` folder for storing the HLS fragments.<br/>
 The folder resides in RAM, so there is no writing to the SD card.<br/>
