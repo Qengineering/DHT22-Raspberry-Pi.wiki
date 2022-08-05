@@ -1,5 +1,3 @@
-## Email notification
-
 ---
 
 ### :no_entry: Not applicable for the GPIO version
