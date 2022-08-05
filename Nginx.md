@@ -1,7 +1,7 @@
 ## Nginx installation
 ---
 
-### :no_entry: Not applicable for the YoloCam GPIO version
+### :no_entry: Not applicable for the GPIO version
 
 ---
 
