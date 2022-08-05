@@ -14,8 +14,8 @@ The next step is to generate the password by giving the Raspberry Pi an appropri
 ![output image]( https://qengineering.eu/images/AppName.jpg )<br/>
 ![output image]( https://qengineering.eu/images/AppYolo.jpg )<br/>
 ![output image]( https://qengineering.eu/images/AppWord.jpg )<br/>
-Your password must be entered in `/etc/msmtprc` file. By the way, the used `gbxcthxuwxppxoxh` is just an example.
-### /etc/msmtprc
+Your password must be entered in the `/etc/msmtprc` file. By the way, the used `gbxcthxuwxppxoxh` is just an example.
+### msmtprc
 ```
 $ sudo nano /etc/msmtprc
 ```
