@@ -4,10 +4,9 @@ The programs found at `/usr/local/bin`
 | Program | Description |
 | ------- | ----------- |
 | Alive | The software watchdog. |
-| gdrive | Google Drive command line tool. |
-| Google.sh | Script for uploading and removing recordings. |   
-| MkRecDir.sh | Makes the recordings folder. |
-| MotionEvent | The main program. |
+| gdrive | Google Drive command line tool. (not at GPIO) |
+| Google.sh | Script for uploading and removing recordings. (not at GPIO)  |   
+| MkRecDir.sh | Makes the recordings folder. (not at GPIO) |
 | opencv_ | OpenCV executables (don't remove). |
 | setup_vars_opencv4.sh | OpenCV script (don't remove). |
 | StartCam.sh | Start script, see [auto start](https://github.com/Qengineering/RPiMotionCam/wiki/Auto-start#auto-start). |
