@@ -14,8 +14,8 @@ You have the following settings:<br/>
 | no_sec_mail = 90 | |:heavy_check_mark:| After an email is sent, no second email within `x` seconds.<br/>(No need for an avalanche of emails once your kid has let the dog loose in the backyard). |
 | gdrive = 1 | |:heavy_check_mark:|  `1` enables Gdrive storage, `0` disables storage. |
 | up_and_del = 1 | |:heavy_check_mark:| `1` deletes a recording from the Raspberry Pi (SD card or USB stick) once uploaded to Gdrive. Recordings are temporarily stored in `/dev/shm/rec/`. Highly recommended!<br/>`0` saves all recordings in `/home/pi/Videos`. Stops recording when 95% of the available memory is used, to prevent your Raspberry PI from crashing due to memory shortage. |
-| print_out = 1|:heavy_check_mark:|:heavy_check_mark:| `1` prints the detected objects in the console, `0` disables printing. |
-| show_out = 1|:heavy_check_mark:|:heavy_check_mark:| `1` shows camera recording with objects on RPi, `0` hides the window. |
+| print_out = 1|:heavy_check_mark:|:heavy_check_mark:| `1` prints the detected objects on the terminal, `0` disables printing. |
+| show_out = 1|:heavy_check_mark:|:heavy_check_mark:| `1` shows camera recording with objects on Rpi, `0` hides the window. |
 | guard_temp = 1|:heavy_check_mark:|:heavy_check_mark:|`1` activates overheating protection (above 75 °C, fewer frames are analyzed), '0' disables protection.|
 | zoom = 1.0|:heavy_check_mark:| | Zoom factor `(1.0 <= Zoom <= 4.0)`. Zoom greater than 1.5 will lower the FPS. |
 | alive = 1|:heavy_check_mark:|:heavy_check_mark:|  `1` enables software watchdog. Highly recommended! `0` disables the watchdog. |
