@@ -7,11 +7,18 @@ A trigger warns you when a particular object is detected. There are three types 
 The first two are available in the email version, the latter only on the GPIO YoloCam.<br/>
 Different triggers can be combined. All triggers are listed in a csv file.<br/><br/>
 
-The csv file for the YoloCam with **email** has the following structure.<br/>
+### Email
+The csv file for the email has the following structure.<br/>
 | Label | Probability | Move |Area|Prio |Prolong|
 | ----  | ----------- | ---- | -- | --- | ----- |
 
-The csv file for the YoloCam with **GPIO** has the following structure.<br/>
+### Record
+The csv file for the recording has the following structure.<br/>
+| Label | Probability | Move |Area|Prio |Prolong|
+| ----  | ----------- | ---- | -- | --- | ----- |
+
+### GPIO
+The csv file for the GPIO has the following structure.<br/>
 | Label | Probability | Move |Area|Delay|Prolong|Pin|Inv|
 | ----  | ----------- | ---- | -- | --- | ----- | --- | --- |
 
