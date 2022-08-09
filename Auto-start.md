@@ -13,10 +13,10 @@ StartCam.sh
 ```
 #!/bin/sh
 sleep 10
-MotionEvent
+/usr/local/YoloCamRpi
 ```
 The simple script waits for 10 seconds to give the RPi time to establish the internet and mail connection.<br/>
-After this time, it starts MotionEvent, also located in `/usr/local/bin`.
+After this time, it starts YoloCamRpi, also located in `/usr/local/bin`.
 
 Before you can use StartCam.sh make it executable with
 ```
