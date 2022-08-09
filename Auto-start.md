@@ -33,7 +33,7 @@ Name=YoloCam
 Comment=Yolo camera
 Icon=/home/pi/software/YoloRpiCam/YoloCamIcon.png
 Exec=lxterminal -e /usr/local/bin/YoloCamRpi
-Name[en_GB]=Motion
+Name[en_GB]=YoloCam
 ```
 Before you can start the application by clicking the icon, you need to allow action in the _File Manager_.<br/>
 Go to menu option `Edit->Preferences`, here check `Don't ask options on launch executable file`<br/>
