@@ -29,10 +29,10 @@ The desktop icon is defined in `~/Desktop/Camera.desktop`<br/>
 Version=1.1
 Type=Application
 Encoding=UTF-8
-Name=Motion camera
-Comment=Motion camera
-Icon=/home/pi/software/Motion/CamIcon.png
-Exec=lxterminal -e MotionEvent
+Name=YoloCam
+Comment=Yolo camera
+Icon=/home/pi/software/YoloRpiCam/YoloCamIcon.png
+Exec=lxterminal -e /usr/local/bin/YoloCamRpi
 Name[en_GB]=Motion
 ```
 Before you can start the application by clicking the icon, you need to allow action in the _File Manager_.<br/>
@@ -42,11 +42,11 @@ Go to menu option `Edit->Preferences`, here check `Don't ask options on launch e
 The menu entry is defined in `/usr/share/applications/motion-cam.desktop`<br/>
 ```
 [Desktop Entry]
-Name=Motion Camera
-GenericName=Motion Camera
-Comment=RPi motion camera
-Exec=lxterminal -e /usr/local/bin/MotionEvent
-Icon=/home/pi/software/Motion/CamIcon.png
+Name=YoloCam
+GenericName=Yolo Camera
+Comment=Yolo camera Rpi
+Exec=lxterminal -e /usr/local/bin/YoloCamRpi
+Icon=/home/pi/software/YoloRpiCam/YoloCamIcon.png
 Categories=AudioVideo;
 Terminal=false
 Type=Application
