@@ -13,7 +13,7 @@ StartCam.sh
 ```
 #!/bin/sh
 sleep 10
-/usr/local/YoloCamRpi
+/usr/local/bin/YoloCamRpi
 ```
 The simple script waits for 10 seconds to give the RPi time to establish the internet and mail connection.<br/>
 After this time, it starts YoloCamRpi, also located in `/usr/local/bin`.
