@@ -1,5 +1,5 @@
 ## /usr/local/bin
-![output image]( https://qengineering.eu/images/UsrLocalBinYoloCam.png )<br/><br/>
+![output image]( https://qengineering.eu/images/UsrLocalBinYoloCam2.png )<br/><br/>
 The programs found at `/usr/local/bin`
 | Program | GPIO | email | Description |
 | ------- | :---: | :---: | ----------- |
