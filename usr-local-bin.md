@@ -41,3 +41,9 @@ fi
 sleep 10
 YoloCamRpi
 ```
+Of course, all three scripts need to be executable.
+```
+sudo chmod 755 /usr/local/bin/Google.sh
+sudo chmod 755 /usr/local/bin/MkRecDir.sh
+sudo chmod 755 /usr/local/bin/StartCam.sh
+```
