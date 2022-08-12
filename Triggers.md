@@ -12,13 +12,18 @@ The csv file for the recording has the following structure.<br/>
 | Label | Probability | Move |Area|
 | ----  | ----------- | ---- | -- |
 
-**Label**: One of 80 different objects to detect. For example 'car' or 'horse'. Upper or lower case doesn't matter.<br/>
-**Probability**: The probability with which the object is recognized. The lower this number, the more mistakes occur. For instance between a car and a truck.<br/>
+**Label**<br/>&nbsp;&nbsp;&nbsp;&nbsp;One of 80 different objects to detect. For example 'car' or 'horse'. Upper or lower case doesn't matter.<br/>
+**Probability**<br/>&nbsp;&nbsp;&nbsp;&nbsp;The probability indicates how well the object is recognized. The lower this number, the more mistakes may occur, for instance, between a car and a truck.<br/>
+**Move**<br/>&nbsp;&nbsp;&nbsp;&nbsp;Indicates the movement of the object. The parameter allows you to filter out, for example, parked cars. Zero (0) disables the parameter.<br/>
+**Area**<br/>&nbsp;&nbsp;&nbsp;&nbsp;Represents the ratio of the area of the recognized object to the entire image. Very small objects of a few pixels can be filtered out in this way.<br/><br/>
 
 ### Email
 The csv file for the email has the following structure.<br/>
-| Label | Probability | Move |Area|Prio |Prolong|
-| ----  | ----------- | ---- | -- | --- | ----- |
+| Label | Probability | Move |Area|Prio |
+| ----  | ----------- | ---- | -- | --- |
+
+**Prio**<br/>&nbsp;&nbsp;&nbsp;&nbsp;Prioritize the events. A higher number takes precedence over a lower number. A higher priority trigger can still send an email even if sending is blocked. Remember, once an email is sent, there is a brief time before a second email can be sent. See [settings](#pookie).
+This blocking mechanism is now governed by the priority scheme.<br/><br/>
 
 ### GPIO
 The csv file for the GPIO has the following structure.<br/>
