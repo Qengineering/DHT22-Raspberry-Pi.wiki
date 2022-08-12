@@ -11,7 +11,7 @@ You have the following settings:<br/>
 | gmail = johndoe123@gmail.com | |:heavy_check_mark:| Your gmail account used for storage and re-directing emails. |
 | recording = 1 | |:heavy_check_mark:| `1` enables recording, `0` disables recording. |
 | rec_prolong = 10 | |:heavy_check_mark:| Extends the recording by `x` seconds after an event.<br/>It avoids a succession of tiny recordings: the postman rings - the postman leaves (to check the back door) - the postman comes back on the scene (no one at the back door) - the postman leaves (writes a note in his car) - the postman comes back - and so on.|
-| no_sec_mail = 90 | |:heavy_check_mark:| After an email is sent, no second email within `x` seconds.<br/>(No need for an avalanche of emails once your kid has let the dog loose in the backyard). |
+| <a name="pookie"></a>no_sec_mail = 90 | |:heavy_check_mark:| After an email is sent, no second email within `x` seconds.<br/>(No need for an avalanche of emails once your kid has let the dog loose in the backyard). |
 | gdrive = 1 | |:heavy_check_mark:|  `1` enables Gdrive storage, `0` disables storage. |
 | up_and_del = 1 | |:heavy_check_mark:| `1` deletes a recording from the Raspberry Pi (SD card or USB stick) once uploaded to Gdrive. Recordings are temporarily stored in `/dev/shm/rec/`. Highly recommended!<br/>`0` saves all recordings in `/home/pi/Videos`. Stops recording when 95% of the available memory is used, to prevent your Raspberry PI from crashing due to memory shortage. |
 | print_out = 1|:heavy_check_mark:|:heavy_check_mark:| `1` prints the detected objects on the terminal, `0` disables printing. |
