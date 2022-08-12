@@ -7,13 +7,16 @@ A trigger warns you when a particular object is detected. There are three types 
 The first two are available in the email version, the latter only on the GPIO YoloCam.<br/>
 Different triggers can be combined. All triggers are listed in a csv file.<br/><br/>
 
-### Email
-The csv file for the email has the following structure.<br/>
-| Label | Probability | Move |Area|Prio |Prolong|
-| ----  | ----------- | ---- | -- | --- | ----- |
-
 ### Record
 The csv file for the recording has the following structure.<br/>
+| Label | Probability | Move |Area|
+| ----  | ----------- | ---- | -- |
+
+**Label**: One of 80 different objects to detect. For example 'car' or 'horse'. Upper or lower case doesn't matter.<br/>
+**Probability**: The probability with which the object is recognized. The lower this number, the more mistakes occur. For instance between a car and a truck.<br/>
+
+### Email
+The csv file for the email has the following structure.<br/>
 | Label | Probability | Move |Area|Prio |Prolong|
 | ----  | ----------- | ---- | -- | --- | ----- |
 
@@ -22,8 +25,111 @@ The csv file for the GPIO has the following structure.<br/>
 | Label | Probability | Move |Area|Delay|Prolong|Pin|Inv|
 | ----  | ----------- | ---- | -- | --- | ----- | --- | --- |
 
+## COCO labels
+All detectable objects:
+<HTML>
+<BODY TEXT="#000000">
+<TABLE FRAME=VOID CELLSPACING=0 COLS=10 RULES=NONE BORDER=0>
+	<COLGROUP><COL WIDTH=86><COL WIDTH=86><COL WIDTH=86><COL WIDTH=86><COL WIDTH=86><COL WIDTH=86><COL WIDTH=86><COL WIDTH=86><COL WIDTH=86><COL WIDTH=86></COLGROUP>
+	<TBODY>
+		<TR>
+			<TD WIDTH=86 HEIGHT=17 ALIGN=LEFT>person</TD>
+			<TD WIDTH=86 ALIGN=LEFT> bicycle</TD>
+			<TD WIDTH=86 ALIGN=LEFT> car</TD>
+			<TD WIDTH=86 ALIGN=LEFT> motorcycle</TD>
+			<TD WIDTH=86 ALIGN=LEFT> airplane</TD>
+			<TD WIDTH=86 ALIGN=LEFT> bus</TD>
+			<TD WIDTH=86 ALIGN=LEFT> train</TD>
+			<TD WIDTH=86 ALIGN=LEFT> truck</TD>
+			<TD WIDTH=86 ALIGN=LEFT> boat</TD>
+			<TD WIDTH=86 ALIGN=LEFT> traffic light</TD>
+		</TR>
+		<TR>
+			<TD HEIGHT=17 ALIGN=LEFT>fire hydrant</TD>
+			<TD ALIGN=LEFT> stop sign</TD>
+			<TD ALIGN=LEFT> parking meter</TD>
+			<TD ALIGN=LEFT> bench</TD>
+			<TD ALIGN=LEFT> bird</TD>
+			<TD ALIGN=LEFT> cat</TD>
+			<TD ALIGN=LEFT> dog</TD>
+			<TD ALIGN=LEFT> horse</TD>
+			<TD ALIGN=LEFT> sheep</TD>
+			<TD ALIGN=LEFT> cow</TD>
+		</TR>
+		<TR>
+			<TD HEIGHT=17 ALIGN=LEFT>elephant</TD>
+			<TD ALIGN=LEFT> bear</TD>
+			<TD ALIGN=LEFT> zebra</TD>
+			<TD ALIGN=LEFT> giraffe</TD>
+			<TD ALIGN=LEFT> backpack</TD>
+			<TD ALIGN=LEFT> umbrella</TD>
+			<TD ALIGN=LEFT> handbag</TD>
+			<TD ALIGN=LEFT> tie</TD>
+			<TD ALIGN=LEFT> suitcase</TD>
+			<TD ALIGN=LEFT> frisbee</TD>
+		</TR>
+		<TR>
+			<TD HEIGHT=18 ALIGN=LEFT>skis</TD>
+			<TD ALIGN=LEFT> snowboard</TD>
+			<TD ALIGN=LEFT> sports ball</TD>
+			<TD ALIGN=LEFT> kite</TD>
+			<TD ALIGN=LEFT> baseball bat</TD>
+			<TD ALIGN=LEFT> baseball glove</TD>
+			<TD ALIGN=LEFT> skateboard</TD>
+			<TD ALIGN=LEFT> surfboard</TD>
+			<TD ALIGN=LEFT>tennis racket</TD>
+			<TD ALIGN=LEFT> bottle</TD>
+		</TR>
+		<TR>
+			<TD HEIGHT=18 ALIGN=LEFT> wine glass</TD>
+			<TD ALIGN=LEFT> cup</TD>
+			<TD ALIGN=LEFT> fork</TD>
+			<TD ALIGN=LEFT> knife</TD>
+			<TD ALIGN=LEFT> spoon</TD>
+			<TD ALIGN=LEFT> bowl</TD>
+			<TD ALIGN=LEFT> banana</TD>
+			<TD ALIGN=LEFT> apple</TD>
+			<TD ALIGN=LEFT>tennis racket</TD>
+			<TD ALIGN=LEFT> bottle</TD>
+		</TR>
+		<TR>
+			<TD HEIGHT=18 ALIGN=LEFT> broccoli</TD>
+			<TD ALIGN=LEFT> carrot</TD>
+			<TD ALIGN=LEFT> hot dog</TD>
+			<TD ALIGN=LEFT> pizza</TD>
+			<TD ALIGN=LEFT> donut</TD>
+			<TD ALIGN=LEFT> cake</TD>
+			<TD ALIGN=LEFT> chair</TD>
+			<TD ALIGN=LEFT> couch</TD>
+			<TD ALIGN=LEFT>potted plant</TD>
+			<TD ALIGN=LEFT> bed</TD>
+		</TR>
+		<TR>
+			<TD HEIGHT=18 ALIGN=LEFT> dining table</TD>
+			<TD ALIGN=LEFT> toilet</TD>
+			<TD ALIGN=LEFT> tv</TD>
+			<TD ALIGN=LEFT> laptop</TD>
+			<TD ALIGN=LEFT> mouse</TD>
+			<TD ALIGN=LEFT> remote</TD>
+			<TD ALIGN=LEFT> keyboard</TD>
+			<TD ALIGN=LEFT> cell phone</TD>
+			<TD ALIGN=LEFT>microwave</TD>
+			<TD ALIGN=LEFT> oven</TD>
+		</TR>
+		<TR>
+			<TD HEIGHT=18 ALIGN=LEFT> toaster</TD>
+			<TD ALIGN=LEFT> sink</TD>
+			<TD ALIGN=LEFT> refrigerator</TD>
+			<TD ALIGN=LEFT> book</TD>
+			<TD ALIGN=LEFT> clock</TD>
+			<TD ALIGN=LEFT> vase</TD>
+			<TD ALIGN=LEFT> scissors</TD>
+			<TD ALIGN=LEFT> teddy bear</TD>
+			<TD ALIGN=LEFT>hair drier</TD>
+			<TD ALIGN=LEFT> toothbrush</TD>
+		</TR>
+	</TBODY>
+</TABLE>
+</BODY>
 
-T
-
-
-All triggers 
+</HTML>
