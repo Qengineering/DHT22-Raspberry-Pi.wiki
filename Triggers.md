@@ -22,7 +22,7 @@ The csv file for the email has the following structure.<br/>
 | Label | Probability | Move |Area|Prio |
 | ----  | ----------- | ---- | -- | --- |
 
-**Prio**<br/>&nbsp;&nbsp;&nbsp;&nbsp;Prioritize the events. A higher number takes precedence over a lower number. A higher priority trigger can still send an email even if sending is blocked. Remember, once an email is sent, there is a brief time before a second email can be sent. See [settings](#pookie).
+**Prio**<br/>&nbsp;&nbsp;&nbsp;&nbsp;Prioritize the events. A higher number takes precedence over a lower number. A higher priority trigger can still send an email even if sending is blocked. Remember, once an email is sent, there is a brief time before a second email can be sent. See [settings](https://github.com/Qengineering/DHT22-Raspberry-Pi/wiki/Settings#pookie).
 This blocking mechanism is now governed by the priority scheme.<br/><br/>
 
 ### GPIO
