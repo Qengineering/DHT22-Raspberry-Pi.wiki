@@ -5,26 +5,35 @@ A trigger warns you when a particular object is detected. There are three types 
 - A GPIO trigger sets a GPIO output pin high (or low).
 
 The first two are available in the email version, the latter only on the GPIO YoloCam.<br/>
-Different triggers can be combined. All triggers are listed in a csv file.<br/><br/>
+Different triggers can be combined. All triggers are listed in a csv file.<br/>
+The trigger files are always stored in the /mnt/WRdisk folder. The only folder that is writable on the SD card, even if the overlay is active.<br/>
+C:\Users\Rients_PC\Documents\Incomedia\Github\Shop\YoloCam\WRdiskYoloCam.png
+<br/>
 
-### Record
-The csv file for the recording has the following structure.<br/>
+### Recording trigger
+The comma separated csv file for the recording has the following structure.<br/>
 | Label | Probability | Move |Area|
 | ----  | ----------- | ---- | -- |
 
 **Label**<br/>&nbsp;&nbsp;&nbsp;&nbsp;One of 80 different objects to detect. For example 'car' or 'horse'. Upper or lower case doesn't matter.<br/>
-**Probability**<br/>&nbsp;&nbsp;&nbsp;&nbsp;The probability indicates how well the object is recognized. The lower this number, the more mistakes may occur, for instance, between a car and a truck.<br/>
-**Move**<br/>&nbsp;&nbsp;&nbsp;&nbsp;Indicates the movement of the object. The parameter allows you to filter out, for example, parked cars. Zero (0) disables the parameter.<br/>
+**Probability**<br/>&nbsp;&nbsp;&nbsp;&nbsp;The probability indicates how well the object is recognized. The lower this number, the more likely a mistake occurs, for instance, a car instead of a truck.<br/>
+**Move**<br/>&nbsp;&nbsp;&nbsp;&nbsp;Indicates the movement of the object. The parameter allows you to filter out static objects, for example, parked cars. Zero (0) disables the parameter.<br/>
 **Area**<br/>&nbsp;&nbsp;&nbsp;&nbsp;Represents the ratio of the area of the recognized object to the entire image. Very small objects of a few pixels can be filtered out in this way.<br/><br/>
+An example
+```
+person , 50 , 10.5 , 0.5  
+car    , 50 , 20.0 , 0.8   
+bicycle, 50 , 5.5 , 0.8 
+```
 
-### Email
+### Email trigger
 The csv file for the email has the following structure.<br/>
 | Label | Probability | Move |Area|Prio |
 | ----  | ----------- | ---- | -- | --- |
 
 **Prio**<br/>&nbsp;&nbsp;&nbsp;&nbsp;Prioritize the events. A higher priority event can still send an email even if sending is blocked by a lower priority trigger. Remember, once an email is sent, there is a brief time before a second email can be sent, set by the setting _no_sec_mail_. So, this blocking mechanism is now governed by the priority scheme.<br/><br/>
 
-### GPIO
+### GPIO trigger
 The csv file for the GPIO has the following structure.<br/>
 | Label | Probability | Move |Area|Delay|Prolong|Pin|Inv|
 | ----  | ----------- | ---- | -- | --- | ----- | --- | --- |
