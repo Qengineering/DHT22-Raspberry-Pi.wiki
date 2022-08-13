@@ -7,12 +7,10 @@ A trigger warns you when a particular object is detected. There are three types 
 The first two are available in the email version, the latter only on the GPIO YoloCam.<br/>
 Different triggers can be combined. <br/><br/>
 The trigger files are always stored in the /mnt/WRdisk folder, the only folder that is writable when the overlay is active.<br/><br/>
-![output image](https://qengineering.eu/images/WRdiskYoloCam.png)
-<br/>
+![output image](https://qengineering.eu/images/WRdiskYoloCam.png)<br/><br/>
 
 ### Recording trigger
-Recoding triggers are listed in the comma separated `TrigRec.csv` file.<br/>
-The file has the following structure.<br/>
+Recoding triggers are listed in the comma separated `TrigRec.csv` file. The file has the following structure.<br/>
 | Label | Probability | Move |Area|
 | ----  | ----------- | ---- | -- |
 
@@ -26,20 +24,36 @@ person , 50 , 10.5 , 0.5
 car    , 50 , 20.0 , 0.8   
 bicycle, 50 , 5.5 , 0.5 
 ```
-A recording starts when a person or a car or a bicycle are recognized in the camera scene. They all have to above 50% probability.<br/>
-A person has to move 10.5%, a car 20.0% and the bicycle only 5.5%. These figures are found by trial and error.<br/> 
-A person needs to occupy 0.5% of the scene (640 x 480 x 0.005 = 1536 pixels). Smaller areas are too unreliable.<br/>
-A car needs to be 0.8% before its been detected. And a bicycle Inline $$\(\sqrt{3x-1}+(1+x)^2\)$$
-
+A recording can start when a person, a car or a bicycle is recognized in the camera scene.<br/>
+Each object needs to fulfil additional conditions before it fires a trigger. First, they all have a minimal 50% probability.<br/>
+The second condition is movement. A person has to move 10.5%, a car 20.0% and a bicycle only 5.5%. These figures are found by trial and error.<br/>
+The last condition is the size of the scene. A person needs to occupy 0.5% of the scene (640 x 480 x 0.005 = 1536 pixels). Smaller sizes are too unreliable.<br/>
+A car needs to be 0.8% before it's been detected. And a bicycle 0.5% again.<br/><br/>
+As soon as a trigger is activated, a recording is started, if no recording was already running.<br/>
+The recording stops when all triggers are inactive or when the maximum record duration is met (setting _rec_max_time_).<br/>
+Note, the recording will prolong some extra seconds (setting _prolong_).<br/><br/>
+If you have more objects of the same category, each object will be tested individually against the trigger conditions. As soon as one meets, the trigger is set.<br/><br/>
 
 
 ### Email trigger
-The csv file for the email has the following structure.<br/>
+Email triggers are listed in the comma separated `TrigMail.csv` file. The file has the following structure.<br/>
 | Label | Probability | Move |Area|Prio |
 | ----  | ----------- | ---- | -- | --- |
 
-**Prio**<br/>&nbsp;&nbsp;&nbsp;&nbsp;Prioritize the events. A higher priority event can still send an email even if sending is blocked by a lower priority trigger. Remember, once an email is sent, there is a brief time before a second email can be sent, set by the setting _no_sec_mail_. So, this blocking mechanism is now governed by the priority scheme.<br/><br/>
-
+**Prio**<br/>&nbsp;&nbsp;&nbsp;&nbsp;Prioritize the events. A higher priority event can still send an email even if sending is blocked by a lower priority trigger. Remember, once an email is sent, there is a brief time before a second email can be sent, set by the setting _no_sec_mail_. This blocking mechanism is now governed by the priority scheme.<br/><br/>
+An example
+```
+person , 50 , 10.5 , 0.5 , 2  
+person , 50 , 10.5 , 50.0 , 10 
+car    , 50 , 20.0 , 0.8 , 1  
+truck  , 50 , 20.0 , 0.8 , 1  
+bicycle, 50 , 5.5 , 0.5 , 2 
+```
+Almost identical to the recording triggers. Only in this case we add the extra _prio_ parameter.<br/><br/>
+An email is sent when a car or a truck enters the scene. At that time, sending a second email is temporarily blocked.<br/>
+As explained above, only a trigger with a higher prio (person or bicycle) can overrule the blockage.<br/><br/>
+In this example, you see two definitions for a person. The first line refers to daily events, such as passers-by at a distance, given the area condition (0.5). The second line relates to a person filling the whole scene (area > 50). Say, someone at your door. Give this a very high prio, and you are sure an email will always send to you.<br/><br/>
+Since the trigger algorithm ignores the _prio_ condition, you can use the email CSV list for your recordings if you prefer.<br/><br>
 ### GPIO trigger
 The csv file for the GPIO has the following structure.<br/>
 | Label | Probability | Move |Area|Delay|Prolong|Pin|Inv|
