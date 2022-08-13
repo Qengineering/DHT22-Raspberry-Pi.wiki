@@ -5,13 +5,14 @@ A trigger warns you when a particular object is detected. There are three types 
 - A GPIO trigger sets a GPIO output pin high (or low).
 
 The first two are available in the email version, the latter only on the GPIO YoloCam.<br/>
-Different triggers can be combined. All triggers are listed in a csv file.<br/>
-The trigger files are always stored in the /mnt/WRdisk folder. The only folder that is writable on the SD card, even if the overlay is active.<br/>
-C:\Users\Rients_PC\Documents\Incomedia\Github\Shop\YoloCam\WRdiskYoloCam.png
+Different triggers can be combined. <br/><br/>
+The trigger files are always stored in the /mnt/WRdisk folder, the only folder that is writable when the overlay is active.<br/><br/>
+![output image](https://qengineering.eu/images/WRdiskYoloCam.png)
 <br/>
 
 ### Recording trigger
-The comma separated csv file for the recording has the following structure.<br/>
+Recoding triggers are listed in the comma separated `TrigRec.csv` file.<br/>
+The file has the following structure.<br/>
 | Label | Probability | Move |Area|
 | ----  | ----------- | ---- | -- |
 
@@ -23,8 +24,14 @@ An example
 ```
 person , 50 , 10.5 , 0.5  
 car    , 50 , 20.0 , 0.8   
-bicycle, 50 , 5.5 , 0.8 
+bicycle, 50 , 5.5 , 0.5 
 ```
+A recording starts when a person or a car or a bicycle are recognized in the camera scene. They all have to above 50% probability.<br/>
+A person has to move 10.5%, a car 20.0% and the bicycle only 5.5%. These figures are found by trial and error.<br/> 
+A person needs to occupy 0.5% of the scene (640 x 480 x 0.005 = 1536 pixels). Smaller areas are too unreliable.<br/>
+A car needs to be 0.8% before its been detected. And a bicycle Inline $$\(\sqrt{3x-1}+(1+x)^2\)$$
+
+
 
 ### Email trigger
 The csv file for the email has the following structure.<br/>
