@@ -54,6 +54,9 @@ An email is sent when a car or a truck enters the scene. At that time, sending a
 As explained above, only a trigger with a higher prio (person or bicycle) can overrule the blockage.<br/><br/>
 In this example, you see two definitions for a person. The first line refers to daily events, such as passers-by at a distance, given the area condition (0.5). The second line relates to a person filling the whole scene (area > 50). Say, someone at your door. Give this a very high prio, and you are sure an email will always send to you.<br/><br/>
 Since the trigger algorithm ignores the _prio_ condition, you can use the email CSV list for your recordings if you prefer.<br/><br>
+Preview of an email. In the diagram, Prio 0 means not active.<br>
+![output image](https://qengineering.eu/images/EmailExampleYoloCam.png)<br/><br/>
+
 ### GPIO trigger
 The csv file for the GPIO has the following structure.<br/>
 | Label | Probability | Move |Area|Delay|Prolong|Pin|Inv|
