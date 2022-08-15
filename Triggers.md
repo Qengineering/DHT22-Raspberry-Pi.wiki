@@ -19,8 +19,8 @@ Recoding triggers are listed in the comma separated `TrigRec.csv` file. The file
 **Label**<br/>&nbsp;&nbsp;&nbsp;&nbsp;One of 80 different objects to detect. For example 'car' or 'horse'. Upper or lower case doesn't matter.<br/>
 **Probability**<br/>&nbsp;&nbsp;&nbsp;&nbsp;The probability indicates how well the object is recognized. The lower this number, the more likely a mistake occurs, for instance, a car instead of a truck.<br/>
 **Move**<br/>&nbsp;&nbsp;&nbsp;&nbsp;Indicates the movement of the object. The parameter allows you to filter out static objects, for example, parked cars. Zero (0) disables the parameter.<br/>
-**Area**<br/>&nbsp;&nbsp;&nbsp;&nbsp;Represents the ratio of the area of the recognized object to the entire image. Very small objects of a few pixels can be filtered out in this way.<br/><br/>
-#### An example
+**Area**<br/>&nbsp;&nbsp;&nbsp;&nbsp;Represents the ratio of the area of the recognized object to the entire image. Very small objects of a few pixels can be filtered out in this way.
+#### Record csv example
 ```
 person , 50 , 10.5 , 0.5  
 car    , 50 , 20.0 , 0.8   
@@ -34,16 +34,16 @@ A car needs to be 0.8% before it's been detected. And a bicycle 0.5% again.<br/>
 As soon as a trigger is activated, a recording is started, if no recording was already running.<br/>
 The recording stops when all triggers are inactive or when the maximum record duration is met (setting _rec_max_time_).<br/>
 Note, the recording will prolong some extra seconds (setting _prolong_).<br/><br/>
-If you have more objects of the same category, each object will be tested individually against the trigger conditions. As soon as one meets, the trigger is set.<br/><br/>
-
+There may be more identical objects detected, say five cars. In that case, each object is tested individually against the trigger conditions.<br>
+As soon as one meets, the trigger fires.
 
 ### Email trigger
 Email triggers are listed in the comma separated `TrigMail.csv` file. The file has the following structure.<br/>
 | Label | Probability | Move |Area|Prio |
 | ----  | ----------- | ---- | -- | --- |
 
-**Prio**<br/>&nbsp;&nbsp;&nbsp;&nbsp;Prioritize the events. A higher priority event can still send an email even if sending is blocked by a lower priority trigger. Remember, once an email is sent, there is a brief time before a second email can be sent, set by the setting _no_sec_mail_. This blocking mechanism is now governed by the priority scheme.<br/><br/>
-An example
+**Prio**<br/>&nbsp;&nbsp;&nbsp;&nbsp;Prioritize the events. A higher priority event can still send an email even if sending is blocked by a lower priority trigger. Remember, once an email is sent, there is a brief time before a next email can be sent, set by the setting _no_sec_mail_. This blocking mechanism is now governed by the priority scheme.
+#### Email csv example
 ```
 person , 50 , 10.5 , 0.5 , 2  
 person , 50 , 10.5 , 50.0 , 10 
