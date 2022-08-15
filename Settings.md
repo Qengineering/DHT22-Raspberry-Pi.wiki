@@ -1,6 +1,8 @@
  ## Settings
 Settings are found at `/mnt/WRdisk/settings.txt`.<br/>
-The `/mnt/WRdisk/` location is only folder which can be writen even with the overlay function active. All the other folders not hold their data after a reboot. See the [overlay](https://github.com/Qengineering/RPiMotionCam/wiki) item for more information.<br/><br/>
+The `/mnt/WRdisk/` location is only folder which can be writen even with the overlay function active. All the other folders will not hold their data after a reboot. See the [overlay](https://github.com/Qengineering/RPiMotionCam/wiki) item for more information.<br/><br/>
+:point_right: Because the settings are loaded during booting, changes will not take effect until you restart the YoloCam.<br><br>
+![output image](https://qengineering.eu/images/WRdiskYoloCam.png)<br/><br/>
 You have the following settings:<br/>
 
 | Setting | GPIO | email | Description |
