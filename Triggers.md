@@ -6,7 +6,9 @@ A trigger warns you when a particular object is detected. There are three types 
 
 The first two are available in the email version, the latter only on the GPIO YoloCam.<br/>
 Different triggers can be combined. <br/><br/>
-The trigger files are always stored in the /mnt/WRdisk folder, the only folder that is writable when the overlay is active.<br/><br/>
+The trigger files are found at `/mnt/WRdisk/`.<br/>
+The `/mnt/WRdisk/` location is only folder which can be writen even with the overlay function active. All the other folders will not hold their data after a reboot. See the [overlay](https://github.com/Qengineering/RPiMotionCam/wiki) item for more information.<br/><br/>
+:point_right: Because the triggers are loaded during booting, changes will not take effect until you restart the YoloCam.<br><br>
 ![output image](https://qengineering.eu/images/WRdiskYoloCam.png)<br/><br/>
 
 ### Recording trigger
@@ -18,7 +20,7 @@ Recoding triggers are listed in the comma separated `TrigRec.csv` file. The file
 **Probability**<br/>&nbsp;&nbsp;&nbsp;&nbsp;The probability indicates how well the object is recognized. The lower this number, the more likely a mistake occurs, for instance, a car instead of a truck.<br/>
 **Move**<br/>&nbsp;&nbsp;&nbsp;&nbsp;Indicates the movement of the object. The parameter allows you to filter out static objects, for example, parked cars. Zero (0) disables the parameter.<br/>
 **Area**<br/>&nbsp;&nbsp;&nbsp;&nbsp;Represents the ratio of the area of the recognized object to the entire image. Very small objects of a few pixels can be filtered out in this way.<br/><br/>
-An example
+#### An example
 ```
 person , 50 , 10.5 , 0.5  
 car    , 50 , 20.0 , 0.8   
