@@ -34,8 +34,7 @@ A car needs to be 0.8% before it's been detected. And a bicycle 0.5% again.<br/>
 As soon as a trigger is activated, a recording is started, if no recording was already running.<br/>
 The recording stops when all triggers are inactive or when the maximum record duration is met (setting _rec_max_time_).<br/>
 Note, the recording will prolong some extra seconds (setting _prolong_).<br/><br/>
-There may be more identical objects detected, say five cars. In that case, each object is tested individually against the trigger conditions.<br>
-As soon as one meets, the trigger fires.
+There may be more identical objects detected, five cars for instance. In that case, each object is tested individually against the trigger conditions. As soon as one meets, the trigger fires.
 
 ### Email trigger
 Email triggers are listed in the comma separated `TrigMail.csv` file. The file has the following structure.<br/>
@@ -54,16 +53,29 @@ bicycle, 50 , 5.5 , 0.5 , 2
 Almost identical to the recording triggers. Only in this case we add the extra _prio_ parameter.<br/><br/>
 An email is sent when a car or a truck enters the scene. At that time, sending a second email is temporarily blocked.<br/>
 As explained above, only a trigger with a higher prio (person or bicycle) can overrule the blockage.<br/><br/>
-In this example, you see two definitions for a person. The first line refers to daily events, such as passers-by at a distance, given the area condition (0.5). The second line relates to a person filling the whole scene (area > 50). Say, someone at your door. Give this a very high prio, and you are sure an email will always send to you.<br/><br/>
+In this example, you see two definitions for a person. The first rule refers to daily events, such as passers-by at a distance, given the area condition of 0.5. The second rule describes a person filling the entire image (area > 50). Say, someone at your door. Give this rule a very high prio, and you are sure an email will always send to you.<br/><br/>
 Since the trigger algorithm ignores the _prio_ condition, you can use the email CSV list for your recordings if you prefer.<br/><br>
 Preview of an email. In the diagram, Prio 0 means not active.<br>
 ![output image](https://qengineering.eu/images/EmailExampleYoloCam2.png)<br/><br/>
 
 ### GPIO trigger
-The csv file for the GPIO has the following structure.<br/>
+GPIO triggers are listed in the comma separated `TrigGPIO.csv` file. The file has the following structure.<br/>
 | Label | Probability | Move |Area|Delay|Prolong|Pin|Inv|
 | ----  | ----------- | ---- | -- | --- | ----- | --- | --- |
 
+**Delay**<br/>&nbsp;&nbsp;&nbsp;&nbsp;The delay value indicates how many seconds an object must be detected before a pin becomes active. You do not want a one-time glitch to set a trigger.<br>
+**Prolong**<br/>&nbsp;&nbsp;&nbsp;&nbsp;Prolong indicates the time in seconds how long a pin remains active if the object is no longer detected.<br>
+**Pin**<br/>&nbsp;&nbsp;&nbsp;&nbsp;The pin associated with the defined trigger. Pin numbers according to WiringPi.<br>
+**Inv**<br/>&nbsp;&nbsp;&nbsp;&nbsp;Inv=0 pin is active high | Inv=1 pin is active low.
+#### GPIO csv example
+```
+person, 50 , 0 , 0.5 , 1 , 5 , 7 , 0 
+car   , 50 , 2.5 , 0.5 , 0 , 5 , 8 , 1  
+```
+Two rules. The first set pin 7 `Pin=7` high `Inv=0` when a person is detected. The person must be in the picture for at least 1 second `Delay=1`. The pin remains high for 5 seconds when no person (or persons) are recognized `Prolong=5`. The person may stand still `Move=0`.<br>
+The second rule set pin 8 `Pin=8` low `Inv=1` when a driving car is detected.<br><br>
+
+![output image]( https://qengineering.eu/images/WiringPi.webp )
 ## COCO labels
 All detectable objects:
 <HTML>
