@@ -1,6 +1,6 @@
 ## Overlay
 An SD card endures only a limited number of write cycles. If you start recording movies on your SD card, it will wear out very quickly due to the constant writing.<br>Don't be surprised if your app stops working after a few months due to SD corruption.<br>See https://qengineering.eu/protect-the-raspberry-pi-4-sd-flashcard.html<br/><br/> 
-:point_right: **Best to use the overlay feature on the Raspberry Pi.**<br/><br/> 
+:point_right:&nbsp;&nbsp;&nbsp;&nbsp;**Best to use the overlay feature on the Raspberry Pi.**<br/><br/> 
 All reads are still from the SD card. All writes are redirected to RAM. You still have the same directory structure, but are now in RAM.<br/>
 You'll never write a byte to your SD card again. (In theory - for the purists). Your SD card will now last for many years.<br/>
 Use the menu option Performance in the Raspberry Pi Configuration to enable the overlay feature:<br/><br/>
