@@ -18,4 +18,13 @@ sudo /etc/init.d/dphys-swapfile start
 - **ncnn**. A deep learning framework. See our [website](https://qengineering.eu/install-ncnn-on-raspberry-pi-4.html).
 - **Code::Blcks**. A C++ IDE and compiler shell.
 ### Synchronization.
+#### GPIO version.
+The GPIO version works with one process. Every algorithm is executed in sequence in one large while-loop. Due to the LCCV camera infetface you don't have any time delays in your frames, the most recent frame is always sent to the deep learning model.
+#### Email version.
+The email version works with more processes. They need a careful tuning, otherwise minutes of delay in the frame sequence will be the result.<br>
+In `/etc/rc.local` the frame rate of the camera is defined. It is set at 15 FPS. Your main loop must process the frames with the same or a higher speed to prevent an buffer overflow. With the HLS live feed buffering minutes of video, it will happened only after a while. In the mean time your recognition software gets more and more behind in time.<br>
+It is not possible to process 15 FPS with the Yolo deep learning model. A few frames per second is the maximum. It forces you to read some dummy frames after the Yolo algorithm.<br>
+In `main.cpp` at line 
+
+
 
