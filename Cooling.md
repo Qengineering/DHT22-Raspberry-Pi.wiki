@@ -1,7 +1,6 @@
 ## Cooling.
 Since a deep learning model requires a lot of computing power, the Raspberry Pi gets hot. Very hot.<br>
-You _**must**_ use a heat sink to cool the Rpi. Without proper cooling, the CPU will reach 80°C (176°F) within minutes and starts to throttle.<br>
-Besides the severe performance drop, this throttling mechanism will not fully protect your Raspberry Pi. Over the years, we have lost quite a few devices due to overheating. Another concern is the shortening of lifespan if electronic devices become very hot. See our website for [more information](https://qengineering.eu/overclocking-the-raspberry-pi-4.html).<br><br>
+You _**must**_ use a heat sink to cool the Rpi. Without proper cooling, the CPU will reach 80°C (176°F) within minutes and starts to throttle. Besides the severe performance drop, this throttling mechanism will not fully protect your Raspberry Pi. Over the years, we have lost quite a few devices due to overheating. Another concern is the shortening of lifespan if electronic devices become very hot. See our website for [more information](https://qengineering.eu/overclocking-the-raspberry-pi-4.html).<br><br>
 ![output image](https://qengineering.eu/images/RPiZeroCooling.png)
 > Raspberry Pi Zero 2 W heatsink.
 
